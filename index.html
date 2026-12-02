@@ -360,11 +360,13 @@ footer{border-top:1px solid var(--line);padding:36px max(5vw,20px) 44px}
 <script>
 {
 /* ============================================================
-   CONTACT LINKS: replace the two usernames below (no @).
+   CONTACT LINKS: replace the two Telegram usernames below (no @).
+   telegram   → English and Bahasa Indonesia speakers
+   telegramRu → Misha, for Russian speakers
    ============================================================ */
-const CONTACT = { telegram: 'nathasjja', telegram: 'misha_axiom' };
+const CONTACT = { telegram: 'nathasjja', telegramRu: 'misha_axiom' };
 const TG = 'https://t.me/' + CONTACT.telegram;
-const TG = 'https://t.me/' + CONTACT.telegram;
+const TG_RU = 'https://t.me/' + CONTACT.telegramRu;
 
 const T = {
   en: {
@@ -480,8 +482,8 @@ function el(tag, cls, attrs, kids){
   return n;
 }
 const ext = href => ({href, target:'_blank', rel:'noopener'});
-const mainHref = () => lang === 'ru' ? IG : TG;
-const altHref = () => lang === 'ru' ? TG : IG;
+const mainHref = () => lang === 'ru' ? TG_RU : TG;
+const altHref = () => lang === 'ru' ? TG : TG_RU;
 
 /* ---------- hero elevation ---------- */
 function elevation(){
@@ -594,7 +596,7 @@ function renderCtas(){
   );
   document.getElementById('hdcta').href = mainHref();
   const tg = el('a','chan',ext(TG),[el('span','lang',{lang:'en'},['English · Bahasa Indonesia']), el('span','say',{lang:'en'},['Message us on Telegram']), el('span',null,{lang:'id'},['Kirim pesan lewat Telegram.']), el('span','go',null,[t.open + ' Telegram', el('i')])]);
-  const ig = el('a','chan',ext(IG),[el('span','lang',{lang:'ru'},['Русский']), el('span','say',{lang:'ru'},['Напишите нам в Instagram']), el('span',null,{lang:'ru'},['Ответим на русском.']), el('span','go',null,[t.open + ' Instagram', el('i')])]);
+  const ig = el('a','chan',ext(TG_RU),[el('span','lang',{lang:'ru'},['Русский']), el('span','say',{lang:'ru'},['Напишите нам в Telegram']), el('span',null,{lang:'ru'},['Ответим на русском.']), el('span','go',null,[t.open + ' Telegram', el('i')])]);
   (lang === 'ru' ? ig : tg).classList.add('first');
   document.getElementById('chans').replaceChildren(...(lang === 'ru' ? [ig, tg] : [tg, ig]));
   document.getElementById('dock').replaceChildren(el('a','p',ext(mainHref()),[t.dockMain]), el('a',null,Object.assign(ext(altHref()),{'aria-label':t.ctaAlt}),[t.dockAlt]));

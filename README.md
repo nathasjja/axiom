@@ -11,10 +11,10 @@ One-page site for PT. Axiom Construction Co, Bali. Plain HTML, CSS and JavaScrip
 Near the top of the script in `index.html`:
 
 ```js
-const CONTACT = { telegram: 'nathasjja', instagram: 'misha_axiom' };
+const CONTACT = { telegram: 'nathasjja', telegramRu: 'misha_axiom' };
 ```
 
-`telegram` is used for English and Bahasa Indonesia visitors, `instagram` (opens a direct message) for Russian visitors. Usernames go without the @.
+`telegram` is used for English and Bahasa Indonesia visitors, `telegramRu` (Misha) for Russian visitors. Usernames go without the @.
 
 ## Language links
 Add `#ru` or `#en` to the address to open the site in that language, e.g. `…/#ru`.
